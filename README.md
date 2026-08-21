@@ -1,14 +1,16 @@
-# Ansible Role: puppet Repository
+# Ansible Role: puppet
 
-Installs the [Puppet repository](http://mirror.nexcess.net/puppetlabs/yum/) for RHEL/CentOS.
+Installs and configures the Puppet 6 agent on RHEL/CentOS hosts, pointed at Nexcess's internal mirror and Puppet infrastructure.
+
+See [AGENTS.md](AGENTS.md) for the full architecture, file map, and available commands.
 
 ## Requirements
 
-This role only is needed/runs on RHEL and its derivatives.
+RHEL/CentOS 7 and derivatives only.
 
 ## Role Variables
 
-see: defaults/main.yml
+See [defaults/main.yml](defaults/main.yml) for the full list, or [AGENTS.md](AGENTS.md#file-map) for what each file contributes.
 
 ## Dependencies
 
@@ -16,14 +18,18 @@ None.
 
 ## Example Playbook
 
-	- hosts: servers
-	  roles:
-		- nexcess.puppet
+    - hosts: servers
+      roles:
+        - nexcess.puppet
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT / BSD
+MIT
 
 ## Author Information
 
-This role was created in 2017 by [Paul Oehler](https://github.com/nexpoehler/), and it is based heavily on [geerlingguy/ansible-role-epel-repo](https://github.com/geerlingguy/ansible-role-repo-epel)
+This role was created in 2017 by [Paul Oehler](https://github.com/nexpoehler/), based heavily on [geerlingguy/ansible-role-repo-epel](https://github.com/geerlingguy/ansible-role-repo-epel).
