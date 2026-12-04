@@ -55,6 +55,16 @@
     group: "root"
     mode: 0440
 
+# Puppet creates its --logdest file with the default umask (0644) and keeps the mode of a file
+# that already exists. The first run's log holds file diffs, so create it root-only up front.
+- name: Create puppet.log Readable By root Only
+  file:
+    path: "/root/puppet.log"
+    state: "touch"
+    owner: "root"
+    group: "root"
+    mode: 0600
+
 - name: Stat run lock file
   stat:
     path: "{{puppet_agent_catalog_run_lock}}"
